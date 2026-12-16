@@ -1,0 +1,30 @@
+services:
+  main:
+    build: . # ./にあるDockerfileを使用
+    image: rrrrind/aime2027 # image名を編集
+    container_name: "aime2027" # container名を編集
+
+    # ポート番号の指定(ホスト:コンテナ)
+    ports:
+      - "127.0.0.1:19999:19999"
+
+    # コンテナからローカルへバインドマウントする
+    volumes: 
+      - type: bind
+        source: ./workspace/
+        target: /home/workspace/ 
+      - type: bind
+        source: ./dataset/
+        target: /home/dataset/
+
+    # Docker EngineにGPUデバイスを要求
+    gpus: all
+
+    # コンテナを立ち上げた時に実行されるコマンド
+    command: >
+      jupyter lab 
+      --ip=0.0.0.0 
+      --port=19999 
+      --allow-root 
+      --no-browser 
+      --ServerApp.root_dir="/home/"
