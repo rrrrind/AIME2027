@@ -1,0 +1,13 @@
+__pycache__
+.ipynb_checkpoints
+.DS_Store
+.Trash-0
+
+dataset
+workspace/figures/
+
+workspace/lesionutils/
+workspace/model_weights/
+workspace/requirements.txt
+
+workspace/processed_dataset/ISIC2017
